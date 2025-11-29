@@ -1,0 +1,63 @@
+<header class="header">
+    <div class="header-content">
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <input type="text" class="search-input" placeholder="Etkinlik, kulüp veya kişi ara...">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+        
+        <!-- Header Actions -->
+        <div class="header-actions">
+            <!-- Language Selector -->
+            <div class="language-selector">
+                <button class="action-btn" onclick="toggleLanguageDropdown()">
+                    <i class="fas fa-globe"></i>
+                </button>
+                <div class="language-dropdown" id="languageDropdown">
+                    <div class="language-option active" data-lang="tr" onclick="changeLanguage('tr')">
+                        <span>🇹🇷 Türkçe</span>
+                    </div>
+                    <div class="language-option" data-lang="en" onclick="changeLanguage('en')">
+                        <span>🇺🇸 English</span>
+                    </div>
+                    <div class="language-option" data-lang="de" onclick="changeLanguage('de')">
+                        <span>🇩🇪 Deutsch</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Theme Toggle -->
+            <button class="action-btn" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            
+            <!-- Notifications -->
+            <button class="action-btn">
+                <i class="fas fa-bell"></i>
+                <div class="notification-badge"></div>
+            </button>
+            
+            <!-- Messages -->
+            <button class="action-btn">
+                <i class="fas fa-envelope"></i>
+                <div class="notification-badge"></div>
+            </button>
+            
+            <!-- User Profile -->
+            <div class="user-profile">
+                <div class="user-avatar">
+                    AY
+                    <div class="user-status"></div>
+                </div>
+                <div class="user-info">
+                    <div class="user-name">Ahmet Yılmaz</div>
+                    <div class="user-role">
+                        <span class="lang-tr">Öğrenci</span>
+                        <span class="lang-en">Student</span>
+                        <span class="lang-de">Student</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

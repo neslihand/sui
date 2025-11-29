@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light" data-language="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniConnect | Üniversite Kulüpleri Platformu</title>
+    <meta name="description" content="Üniversite kulüpleri, etkinlikler, sponsorlar ve öğrenciler için kapsamlı platform">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS Dosyaları -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">🎓</div>
+            <div class="loading-text">UniConnect</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span class="logo-text">UniConnect</span>
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="#features" class="lang-tr">Özellikler</a><a href="#features" class="lang-en">Features</a><a href="#features" class="lang-de">Funktionen</a></li>
+                    <li><a href="#events" class="lang-tr">Etkinlikler</a><a href="#events" class="lang-en">Events</a><a href="#events" class="lang-de">Veranstaltungen</a></li>
+                    <li><a href="#universities" class="lang-tr">Üniversiteler</a><a href="#universities" class="lang-en">Universities</a><a href="#universities" class="lang-de">Universitäten</a></li>
+                    <li><a href="#how-it-works" class="lang-tr">Nasıl Çalışır?</a><a href="#how-it-works" class="lang-en">How It Works</a><a href="#how-it-works" class="lang-de">So funktioniert's</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <!-- Theme Toggle -->
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    
+                    <!-- Language Selector -->
+                    <div class="language-selector">
+                        <button class="language-btn" onclick="toggleLanguageDropdown()">
+                            <span>🇹🇷 Türkçe</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="language-dropdown" id="languageDropdown">
+                            <div class="language-option active" onclick="changeLanguage('tr')">
+                                <span>🇹🇷</span>
+                                <span>Türkçe</span>
+                            </div>
+                            <div class="language-option" onclick="changeLanguage('en')">
+                                <span>🇺🇸</span>
+                                <span>English</span>
+                            </div>
+                            <div class="language-option" onclick="changeLanguage('de')">
+                                <span>🇩🇪</span>
+                                <span>Deutsch</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-secondary" onclick="openAuthModal('login')">
+                        <span class="lang-tr">Giriş Yap</span>
+                        <span class="lang-en">Login</span>
+                        <span class="lang-de">Anmelden</span>
+                    </button>
+                    
+                    <button class="btn btn-primary" onclick="openAuthModal('register')">
+                        <span class="lang-tr">Kayıt Ol</span>
+                        <span class="lang-en">Sign Up</span>
+                        <span class="lang-de">Registrieren</span>
+                    </button>
+                    
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge">🎯 YENİ</span>
+                    <span class="lang-tr">Tüm Üniversiteler Tek Platformda!</span>
+                    <span class="lang-en">All Universities in One Platform!</span>
+                    <span class="lang-de">Alle Universitäten in einer Plattform!</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    <span class="lang-tr">Üniversite Kulüpleri</span>
+                    <span class="lang-en">University Clubs</span>
+                    <span class="lang-de">Universitätsclubs</span>
+                    <br>
+                    <span class="lang-tr">İçin Dev Platform</span>
+                    <span class="lang-en">Power Platform</span>
+                    <span class="lang-de">Power Platform</span>
+                </h1>
+                
+                <p class="hero-description">
+                    <span class="lang-tr">Kulüp etkinliklerine katılımı artırın, farklı üniversitelerden öğrencilerle network kurun, sponsorlarla işbirliği yapın. 50+ üniversite, 200+ kulüp, binlerce etkinlik - hepsi tek platformda!</span>
+                    <span class="lang-en">Increase participation in club events, network with students from different universities, collaborate with sponsors. 50+ universities, 200+ clubs, thousands of events - all in one platform!</span>
+                    <span class="lang-de">Erhöhen Sie die Teilnahme an Club-Veranstaltungen, netzwerken Sie mit Studierenden verschiedener Universitäten, arbeiten Sie mit Sponsoren zusammen. 50+ Universitäten, 200+ Clubs, Tausende von Veranstaltungen - alles in einer Plattform!</span>
+                </p>
+                
+                <div class="hero-actions">
+                    <button class="btn btn-light btn-lg" onclick="openAuthModal('register')">
+                        <i class="fas fa-rocket"></i>
+                        <span class="lang-tr">Ücretsiz Başla</span>
+                        <span class="lang-en">Start Free</span>
+                        <span class="lang-de">Kostenlos starten</span>
+                    </button>
+                    
+                    <button class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-play-circle"></i>
+                        <span class="lang-tr">Demo İzle</span>
+                        <span class="lang-en">Watch Demo</span>
+                        <span class="lang-de">Demo ansehen</span>
+                    </button>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label lang-tr">Üniversite</div>
+                        <div class="stat-label lang-en">Universities</div>
+                        <div class="stat-label lang-de">Universitäten</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label lang-tr">Kulüp</div>
+                        <div class="stat-label lang-en">Clubs</div>
+                        <div class="stat-label lang-de">Clubs</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">1.2K+</div>
+                        <div class="stat-label lang-tr">Etkinlik</div>
+                        <div class="stat-label lang-en">Events</div>
+                        <div class="stat-label lang-de">Veranstaltungen</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">25K+</div>
+                        <div class="stat-label lang-tr">Öğrenci</div>
+                        <div class="stat-label lang-en">Students</div>
+                        <div class="stat-label lang-de">Studierende</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hero Background Animation -->
+        <div class="hero-background">
+            <div class="floating-element element-1"></div>
+            <div class="floating-element element-2"></div>
+            <div class="floating-element element-3"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="lang-tr">Neden UniConnect?</span>
+                <span class="lang-en">Why UniConnect?</span>
+                <span class="lang-de">Warum UniConnect?</span>
+            </h2>
+            <p class="section-subtitle">
+                <span class="lang-tr">Üniversite kulüpleri ve öğrenciler için özel olarak tasarlandı</span>
+                <span class="lang-en">Specially designed for university clubs and students</span>
+                <span class="lang-de">Speziell für Universitätsclubs und Studierende entwickelt</span>
+            </p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3 class="lang-tr">Çapraz Üniversite</h3>
+                    <h3 class="lang-en">Cross-University</h3>
+                    <h3 class="lang-de">Universitätsübergreifend</h3>
+                    <p class="lang-tr">Tüm üniversitelerden öğrenciler tek platformda. Etkinliklere sınır kalmadan katılın.</p>
+                    <p class="lang-en">Students from all universities on one platform. Join events without borders.</p>
+                    <p class="lang-de">Studierende aller Universitäten auf einer Plattform. Nehmen Sie an Veranstaltungen ohne Grenzen teil.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="lang-tr">Sponsor Desteği</h3>
+                    <h3 class="lang-en">Sponsor Support</h3>
+                    <h3 class="lang-de">Sponsor-Unterstützung</h3>
+                    <p class="lang-tr">Firmalar etkinliklere mentorluk, ekipman veya finansal destek sağlayabilir.</p>
+                    <p class="lang-en">Companies can provide mentorship, equipment or financial support for events.</p>
+                    <p class="lang-de">Unternehmen können Mentoring, Ausrüstung oder finanzielle Unterstützung für Veranstaltungen bereitstellen.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3 class="lang-tr">Akıllı Takvim</h3>
+                    <h3 class="lang-en">Smart Calendar</h3>
+                    <h3 class="lang-de">Intelligenter Kalender</h3>
+                    <p class="lang-tr">Tüm üniversitelerdeki etkinlikleri tek bir takvimde takip edin.</p>
+                    <p class="lang-en">Track all university events in one calendar.</p>
+                    <p class="lang-de">Verfolgen Sie alle Universitätsveranstaltungen in einem Kalender.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events" id="events">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="lang-tr">Yaklaşan Etkinlikler</span>
+                <span class="lang-en">Upcoming Events</span>
+                <span class="lang-de">Bevorstehende Veranstaltungen</span>
+            </h2>
+            <p class="section-subtitle">
+                <span class="lang-tr">Farklı üniversitelerden en yeni etkinlikler</span>
+                <span class="lang-en">Latest events from different universities</span>
+                <span class="lang-de">Neueste Veranstaltungen verschiedener Universitäten</span>
+            </p>
+            
+            <div class="events-grid">
+                <!-- Event 1 -->
+                <div class="event-card">
+                    <div class="event-image">
+                        <div class="event-badge">
+                            <span class="lang-tr">Yakında</span>
+                            <span class="lang-en">Soon</span>
+                            <span class="lang-de">Demnächst</span>
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-university">
+                            <i class="fas fa-university"></i>
+                            <span>İTÜ Yazılım Kulübü</span>
+                        </div>
+                        <h3 class="event-title lang-tr">AI & Machine Learning Workshop</h3>
+                        <h3 class="event-title lang-en">AI & Machine Learning Workshop</h3>
+                        <h3 class="event-title lang-de">AI & Machine Learning Workshop</h3>
+                        <div class="event-meta">
+                            <span><i class="fas fa-calendar"></i> 15 Ara</span>
+                            <span><i class="fas fa-map-marker-alt"></i> İTÜ</span>
+                        </div>
+                        <div class="event-participants">
+                            <i class="fas fa-users"></i>
+                            <span>45 katılımcı</span>
+                        </div>
+                        <button class="btn btn-primary btn-block lang-tr">Katıl</button>
+                        <button class="btn btn-primary btn-block lang-en">Join</button>
+                        <button class="btn btn-primary btn-block lang-de">Beitreten</button>
+                    </div>
+                </div>
+                
+                <!-- Event 2 -->
+                <div class="event-card">
+                    <div class="event-image" style="background: var(--gradient-accent);">
+                        <div class="event-badge">
+                            <span class="lang-tr">Sponsorlu</span>
+                            <span class="lang-en">Sponsored</span>
+                            <span class="lang-de">Gesponsert</span>
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-university">
+                            <i class="fas fa-university"></i>
+                            <span>ODTÜ Girişimcilik</span>
+                        </div>
+                        <h3 class="event-title lang-tr">Startup Hızlandırma Programı</h3>
+                        <h3 class="event-title lang-en">Startup Acceleration Program</h3>
+                        <h3 class="event-title lang-de">Startup-Beschleunigungsprogramm</h3>
+                        <div class="event-meta">
+                            <span><i class="fas fa-calendar"></i> 20 Ara</span>
+                            <span><i class="fas fa-laptop"></i> Çevrimiçi</span>
+                        </div>
+                        <div class="event-participants">
+                            <i class="fas fa-users"></i>
+                            <span>128 katılımcı</span>
+                        </div>
+                        <button class="btn btn-primary btn-block lang-tr">Katıl</button>
+                        <button class="btn btn-primary btn-block lang-en">Join</button>
+                        <button class="btn btn-primary btn-block lang-de">Beitreten</button>
+                    </div>
+                </div>
+                
+                <!-- Event 3 -->
+                <div class="event-card">
+                    <div class="event-image" style="background: var(--gradient-primary);">
+                        <div class="event-badge">
+                            <span class="lang-tr">Popüler</span>
+                            <span class="lang-en">Popular</span>
+                            <span class="lang-de">Beliebt</span>
+                        </div>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-university">
+                            <i class="fas fa-university"></i>
+                            <span>BOUN IEEE</span>
+                        </div>
+                        <h3 class="event-title lang-tr">Robotik ve Otomasyon Semineri</h3>
+                        <h3 class="event-title lang-en">Robotics and Automation Seminar</h3>
+                        <h3 class="event-title lang-de">Robotik und Automatisierung Seminar</h3>
+                        <div class="event-meta">
+                            <span><i class="fas fa-calendar"></i> 18 Ara</span>
+                            <span><i class="fas fa-map-marker-alt"></i> BOUN</span>
+                        </div>
+                        <div class="event-participants">
+                            <i class="fas fa-users"></i>
+                            <span>89 katılımcı</span>
+                        </div>
+                        <button class="btn btn-primary btn-block lang-tr">Katıl</button>
+                        <button class="btn btn-primary btn-block lang-en">Join</button>
+                        <button class="btn btn-primary btn-block lang-de">Beitreten</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Universities Section -->
+    <section class="universities" id="universities">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="lang-tr">Platformdaki Üniversiteler</span>
+                <span class="lang-en">Universities on Platform</span>
+                <span class="lang-de">Universitäten auf der Plattform</span>
+            </h2>
+            <p class="section-subtitle">
+                <span class="lang-tr">Türkiye ve Avrupa'nın önde gelen üniversiteleri UniConnect'te</span>
+                <span class="lang-en">Leading universities from Turkey and Europe at UniConnect</span>
+                <span class="lang-de">Führende Universitäten aus der Türkei und Europa bei UniConnect</span>
+            </p>
+            
+            <div class="universities-grid">
+                <div class="university-card">
+                    <div class="university-logo">İTÜ</div>
+                    <div class="university-name">İstanbul Teknik</div>
+                    <div class="university-stats">15 kulüp</div>
+                </div>
+                
+                <div class="university-card">
+                    <div class="university-logo">ODTÜ</div>
+                    <div class="university-name">ODTÜ</div>
+                    <div class="university-stats">22 kulüp</div>
+                </div>
+                
+                <div class="university-card">
+                    <div class="university-logo">BOUN</div>
+                    <div class="university-name">Boğaziçi</div>
+                    <div class="university-stats">18 kulüp</div>
+                </div>
+                
+                <div class="university-card">
+                    <div class="university-logo">TUM</div>
+                    <div class="university-name">Teknik Münih</div>
+                    <div class="university-stats">12 kulüp</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="lang-tr">Nasıl Çalışır?</span>
+                <span class="lang-en">How It Works?</span>
+                <span class="lang-de">So funktioniert's?</span>
+            </h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <h3 class="lang-tr">Kayıt Ol</h3>
+                    <h3 class="lang-en">Sign Up</h3>
+                    <h3 class="lang-de">Registrieren</h3>
+                    <p class="lang-tr">Üniversite e-posta adresinle hızlıca kayıt ol</p>
+                    <p class="lang-en">Quickly sign up with your university email</p>
+                    <p class="lang-de">Melden Sie sich schnell mit Ihrer Universitäts-E-Mail an</p>
+                </div>
+                
+                <div class="step">
+                    <h3 class="lang-tr">Keşfet</h3>
+                    <h3 class="lang-en">Explore</h3>
+                    <h3 class="lang-de">Entdecken</h3>
+                    <p class="lang-tr">Farklı üniversitelerdeki etkinlikleri keşfet</p>
+                    <p class="lang-en">Explore events at different universities</p>
+                    <p class="lang-de">Entdecken Sie Veranstaltungen an verschiedenen Universitäten</p>
+                </div>
+                
+                <div class="step">
+                    <h3 class="lang-tr">Katıl</h3>
+                    <h3 class="lang-en">Join</h3>
+                    <h3 class="lang-de">Beitreten</h3>
+                    <p class="lang-tr">İlgini çeken etkinliklere katıl</p>
+                    <p class="lang-en">Join events that interest you</p>
+                    <p class="lang-de">Nehmen Sie an Veranstaltungen teil, die Sie interessieren</p>
+                </div>
+                
+                <div class="step">
+                    <h3 class="lang-tr">Network Kur</h3>
+                    <h3 class="lang-en">Network</h3>
+                    <h3 class="lang-de">Netzwerken</h3>
+                    <p class="lang-tr">Yeni insanlarla tanış, fırsatları değerlendir</p>
+                    <p class="lang-en">Meet new people, seize opportunities</p>
+                    <p class="lang-de">Lernen Sie neue Leute kennen, nutzen Sie Chancen</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2 class="cta-title">
+                <span class="lang-tr">Hemen Katılın!</span>
+                <span class="lang-en">Join Now!</span>
+                <span class="lang-de">Jetzt beitreten!</span>
+            </h2>
+            <p class="cta-description">
+                <span class="lang-tr">Üniversite kulübü müsünüz? Öğrenci misiniz? Yoksa sponsor olarak mı destek vermek istiyorsunuz?</span>
+                <span class="lang-en">Are you a university club? A student? Or do you want to support as a sponsor?</span>
+                <span class="lang-de">Sind Sie ein Universitätsclub? Ein Student? Oder möchten Sie als Sponsor unterstützen?</span>
+            </p>
+            <div class="cta-buttons">
+                <button class="btn btn-light btn-lg" onclick="openAuthModal('register')">
+                    <span class="lang-tr">Ücretsiz Başla</span>
+                    <span class="lang-en">Start Free</span>
+                    <span class="lang-de">Kostenlos starten</span>
+                </button>
+                <button class="btn btn-outline-light btn-lg">
+                    <span class="lang-tr">Sponsor Ol</span>
+                    <span class="lang-en">Become Sponsor</span>
+                    <span class="lang-de">Sponsor Werden</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>UniConnect</h4>
+                    <p class="lang-tr">Üniversite kulüpleri ve etkinlikler için merkezi platform</p>
+                    <p class="lang-en">Central platform for university clubs and events</p>
+                    <p class="lang-de">Zentrale Plattform für Universitätsclubs und Veranstaltungen</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="lang-tr">Bağlantılar</h4>
+                    <h4 class="lang-en">Links</h4>
+                    <h4 class="lang-de">Links</h4>
+                    <ul>
+                        <li><a href="#features" class="lang-tr">Özellikler</a><a href="#features" class="lang-en">Features</a><a href="#features" class="lang-de">Funktionen</a></li>
+                        <li><a href="#events" class="lang-tr">Etkinlikler</a><a href="#events" class="lang-en">Events</a><a href="#events" class="lang-de">Veranstaltungen</a></li>
+                        <li><a href="#universities" class="lang-tr">Üniversiteler</a><a href="#universities" class="lang-en">Universities</a><a href="#universities" class="lang-de">Universitäten</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="lang-tr">Destek</h4>
+                    <h4 class="lang-en">Support</h4>
+                    <h4 class="lang-de">Support</h4>
+                    <ul>
+                        <li><a href="#" class="lang-tr">Yardım Merkezi</a><a href="#" class="lang-en">Help Center</a><a href="#" class="lang-de">Hilfe-Center</a></li>
+                        <li><a href="#" class="lang-tr">İletişim</a><a href="#" class="lang-en">Contact</a><a href="#" class="lang-de">Kontakt</a></li>
+                        <li><a href="#" class="lang-tr">SSS</a><a href="#" class="lang-en">FAQ</a><a href="#" class="lang-de">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="lang-tr">Yasal</h4>
+                    <h4 class="lang-en">Legal</h4>
+                    <h4 class="lang-de">Rechtliches</h4>
+                    <ul>
+                        <li><a href="#" class="lang-tr">Gizlilik</a><a href="#" class="lang-en">Privacy</a><a href="#" class="lang-de">Datenschutz</a></li>
+                        <li><a href="#" class="lang-tr">Şartlar</a><a href="#" class="lang-en">Terms</a><a href="#" class="lang-de">Bedingungen</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 UniConnect. 
+                    <span class="lang-tr">Tüm hakları saklıdır.</span>
+                    <span class="lang-en">All rights reserved.</span>
+                    <span class="lang-de">Alle Rechte vorbehalten.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modals -->
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-backdrop" onclick="closeAuthModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAuthModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">
+                    <span class="lang-tr">Giriş Yap</span>
+                    <span class="lang-en">Login</span>
+                    <span class="lang-de">Anmelden</span>
+                </button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">
+                    <span class="lang-tr">Kayıt Ol</span>
+                    <span class="lang-en">Sign Up</span>
+                    <span class="lang-de">Registrieren</span>
+                </button>
+            </div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang-tr">E-posta</span>
+                        <span class="lang-en">Email</span>
+                        <span class="lang-de">E-Mail</span>
+                    </label>
+                    <input type="email" class="form-input" placeholder="ornek@universite.edu" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang-tr">Şifre</span>
+                        <span class="lang-en">Password</span>
+                        <span class="lang-de">Passwort</span>
+                    </label>
+                    <input type="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox">
+                        <span class="lang-tr">Beni Hatırla</span>
+                        <span class="lang-en">Remember me</span>
+                        <span class="lang-de">Erinnere dich an mich</span>
+                    </label>
+                    <a href="#" class="forgot-password">
+                        <span class="lang-tr">Şifremi Unuttum</span>
+                        <span class="lang-en">Forgot Password?</span>
+                        <span class="lang-de">Passwort vergessen?</span>
+                    </a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span class="lang-tr">Giriş Yap</span>
+                    <span class="lang-en">Login</span>
+                    <span class="lang-de">Anmelden</span>
+                </button>
+            </form>
+            
+            <div class="auth-divider">
+                <span>
+                    <span class="lang-tr">veya</span>
+                    <span class="lang-en">or</span>
+                    <span class="lang-de">oder</span>
+                </span>
+            </div>
+            
+            <div class="social-auth">
+                <button class="social-btn">
+                    <i class="fab fa-google"></i>
+                    Google
+                </button>
+                <button class="social-btn">
+                    <i class="fab fa-microsoft"></i>
+                    Microsoft
+                </button>
+            </div>
+            
+            <div class="auth-footer">
+                <span class="lang-tr">Hesabın yok mu?</span>
+                <span class="lang-en">Don't have an account?</span>
+                <span class="lang-de">Kein Konto?</span>
+                <a href="#" class="auth-link" onclick="switchAuthTab('register')">
+                    <span class="lang-tr">Kayıt Ol</span>
+                    <span class="lang-en">Sign Up</span>
+                    <span class="lang-de">Registrieren</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-backdrop" onclick="closeAuthModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAuthModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab" onclick="switchAuthTab('login')">
+                    <span class="lang-tr">Giriş Yap</span>
+                    <span class="lang-en">Login</span>
+                    <span class="lang-de">Anmelden</span>
+                </button>
+                <button class="auth-tab active" onclick="switchAuthTab('register')">
+                    <span class="lang-tr">Kayıt Ol</span>
+                    <span class="lang-en">Sign Up</span>
+                    <span class="lang-de">Registrieren</span>
+                </button>
+            </div>
+            
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang-tr">Tam Ad</span>
+                        <span class="lang-en">Full Name</span>
+                        <span class="lang-de">Vollständiger Name</span>
+                    </label>
+                    <input type="text" class="form-input" placeholder="Ahmet Yılmaz" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang-tr">E-posta</span>
+                        <span class="lang-en">Email</span>
+                        <span class="lang-de">E-Mail</span>
+                    </label>
+                    <input type="email" class="form-input" placeholder="ornek@universite.edu" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang-tr">Üniversite</span>
+                        <span class="lang-en">University</span>
+                        <span class="lang-de">Universität</span>
+                    </label>
+                    <select class="form-input" required>
+                        <option value="">Seçiniz</option>
+                        <option value="itu">İstanbul Teknik Üniversitesi</option>
+                        <option value="odtu">Orta Doğu Teknik Üniversitesi</option>
+                        <option value="boun">Boğaziçi Üniversitesi</option>
+                        <option value="other">Diğer</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang-tr">Şifre</span>
+                        <span class="lang-en">Password</span>
+                        <span class="lang-de">Passwort</span>
+                    </label>
+                    <input type="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="lang-tr">Şifre Tekrar</span>
+                        <span class="lang-en">Confirm Password</span>
+                        <span class="lang-de">Passwort bestätigen</span>
+                    </label>
+                    <input type="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" required>
+                        <span class="lang-tr">Kullanım şartlarını kabul ediyorum</span>
+                        <span class="lang-en">I accept the terms</span>
+                        <span class="lang-de">Ich akzeptiere die Bedingungen</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span class="lang-tr">Hesap Oluştur</span>
+                    <span class="lang-en">Create Account</span>
+                    <span class="lang-de">Konto erstellen</span>
+                </button>
+            </form>
+            
+            <div class="auth-divider">
+                <span>
+                    <span class="lang-tr">veya</span>
+                    <span class="lang-en">or</span>
+                    <span class="lang-de">oder</span>
+                </span>
+            </div>
+            
+            <div class="social-auth">
+                <button class="social-btn">
+                    <i class="fab fa-google"></i>
+                    Google
+                </button>
+                <button class="social-btn">
+                    <i class="fab fa-microsoft"></i>
+                    Microsoft
+                </button>
+            </div>
+            
+            <div class="auth-footer">
+                <span class="lang-tr">Zaten hesabın var mı?</span>
+                <span class="lang-en">Already have an account?</span>
+                <span class="lang-de">Bereits ein Konto?</span>
+                <a href="#" class="auth-link" onclick="switchAuthTab('login')">
+                    <span class="lang-tr">Giriş Yap</span>
+                    <span class="lang-en">Login</span>
+                    <span class="lang-de">Anmelden</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

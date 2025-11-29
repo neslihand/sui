@@ -1,0 +1,118 @@
+/* ==================== */
+/* TABLET               */
+/* ==================== */
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        order: 2;
+    }
+    
+    .quick-actions {
+        order: 1;
+    }
+    
+    .welcome-stats {
+        flex-wrap: wrap;
+    }
+}
+
+/* ==================== */
+/* MOBILE               */
+/* ==================== */
+@media (max-width: 768px) {
+    :root {
+        --sidebar-width: 0px;
+    }
+    
+    .sidebar {
+        transform: translateX(-100%);
+        width: 280px;
+    }
+    
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    
+    .header {
+        left: 0;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .clubs-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .welcome-banner {
+        padding: 20px;
+    }
+    
+    .welcome-content h1 {
+        font-size: 1.6rem;
+    }
+    
+    .welcome-stats {
+        gap: 15px;
+    }
+    
+    .welcome-stat {
+        flex: 1;
+        min-width: 100px;
+    }
+    
+    .event-meta {
+        grid-template-columns: 1fr;
+    }
+    
+    .search-bar {
+        max-width: 200px;
+    }
+    
+    .user-info {
+        display: none;
+    }
+}
+
+/* ==================== */
+/* SMALL MOBILE         */
+/* ==================== */
+@media (max-width: 480px) {
+    .header {
+        padding: 0 15px;
+    }
+    
+    .header-actions {
+        gap: 8px;
+    }
+    
+    .action-btn {
+        width: 38px;
+        height: 38px;
+    }
+    
+    .search-bar {
+        display: none;
+    }
+    
+    .welcome-content h1 {
+        font-size: 1.4rem;
+    }
+    
+    .welcome-content p {
+        font-size: 0.9rem;
+    }
+}
